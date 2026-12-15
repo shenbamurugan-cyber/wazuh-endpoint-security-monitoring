@@ -260,9 +260,7 @@ The repository includes screenshots documenting the lab and dashboard observatio
 
 Add the actual screenshot filenames below as Markdown image links if you want them displayed directly in this README. For example:
 
-``` markdown
 ![Wazuh dashboard overview](01-wazuh-overview.png)
-```
 
 Update the path and filename to match the files in your repository.
 
