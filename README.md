@@ -1,11 +1,9 @@
 # Endpoint Threat Detection & Security Monitoring Using Wazuh
 
-A hands-on cybersecurity lab focused on Windows endpoint monitoring,
-security event analysis, File Integrity Monitoring (FIM), Security
-Configuration Assessment (SCA), vulnerability visibility, and basic SOC
-alert investigation.
+A hands-on cybersecurity lab focused on Windows endpoint monitoring, security event analysis, File Integrity Monitoring (FIM), Security Configuration Assessment (SCA), vulnerability visibility, and basic SOC alert investigation.
 
-**Environment:** 
+> **Environment:**
+
 Educational lab using a Windows 11 endpoint and Wazuh components deployed with Docker. No real malware was executed.
 
 ## Project Overview
@@ -28,6 +26,7 @@ A Wazuh Agent was installed on a Windows endpoint. The Wazuh Manager, Indexer, a
 
 ## Architecture
 
+``` text
 Windows 11 Endpoint
         |
    Wazuh Agent
@@ -37,8 +36,9 @@ Windows 11 Endpoint
   Wazuh Indexer
         |
   Wazuh Dashboard
+```
 
-## Components
+### Components
 
   -----------------------------------------------------------------------
   Component                           Purpose
@@ -78,23 +78,25 @@ Docker was used to run the Wazuh server-side components:
 -   Wazuh Dashboard
 
 The running containers were checked from PowerShell:
-  powershell
-     >>> docker ps
+
+``` powershell
+docker ps
+```
 
 ### 2. Install and connect the Windows Agent
 
-The Wazuh Agent was installed on the Windows endpoint and connected to
-the Wazuh Manager.
+The Wazuh Agent was installed on the Windows endpoint and connected to the Wazuh Manager.
 
 The agent configuration file is located at:
 
-text
+``` text
 C:\Program Files (x86)\ossec-agent\ossec.conf
+```
 
 The configured lab agent was displayed as:
 
--   Agent name: LAPTOP
--   Agent ID: 001
+-   Agent name: `LAPTOP`
+-   Agent ID: `001`
 
 > Replace these example identifiers if they differ in your own
 > environment. Avoid publishing personal device names or other
@@ -105,23 +107,34 @@ The configured lab agent was displayed as:
 ### 1. Windows Event Monitoring
 
 The agent was configured to collect Windows Event Channels, including:
+
 -   Application
 -   Security
 -   System
+
+Example configuration for collecting the Security channel:
+
+``` xml
+<localfile>
+    <location>Security</location>
+    <log_format>eventchannel</log_format>
+</localfile>
+```
 
 ### 2. Authentication Monitoring -- Event ID 4625
 
 Windows Security Event IDs relevant to logon activity include:
 
   Event ID   Meaning
-  --------- ------------------
+  ---------- ------------------
   4624       Successful logon
   4625       Failed logon
 
-A failed logon event (Event ID 4625) was generated and reviewed in the lab. The event details included information such as the target account, logon type, failure reason, and other available event fields.
+A failed logon event (Event ID `4625`) was generated and reviewed in the lab. The event details included information such as the target account, logon type, failure reason, and other available event fields.
 
 The investigation workflow was:
 
+``` text
 Login attempt
      |
 Authentication failure
@@ -135,6 +148,7 @@ Wazuh Manager and rule analysis
 Security alert
      |
 Alert review
+```
 
 This exercise demonstrated a basic authentication-monitoring and alert-review workflow.
 
@@ -142,19 +156,22 @@ This exercise demonstrated a basic authentication-monitoring and alert-review wo
 
 FIM was used to observe changes to a monitored test directory:
 
+``` text
 C:\soc-fim-test
-
+```
 
 A test file was created and modified using PowerShell:
- New-Item C:\soc-fim-test\test.txt
- Set-Content C:\soc-fim-test\test.txt "Security test"
 
+``` powershell
+New-Item C:\soc-fim-test\test.txt
+Set-Content C:\soc-fim-test\test.txt "Security test"
+```
 
 Wazuh detected file activity in the monitored location. The reviewed alert included:
 
--   Description: Integrity checksum changed
--   Rule ID: 550
--   Rule level: 7
+-   Description: `Integrity checksum changed`
+-   Rule ID: `550`
+-   Rule level: `7`
 
 FIM can report file creation, modification, deletion, and changes to file attributes or integrity information, depending on the configuration.
 
@@ -167,6 +184,8 @@ The assessment displayed:
 -   Passed checks
 -   Failed checks
 -   Not applicable checks
+
+SCA results help identify configuration gaps. A failed compliance check does **not** by itself mean that the endpoint has been compromised.
 
 ### 5. Endpoint Inventory (IT Hygiene)
 
@@ -192,7 +211,7 @@ Wazuh alert details were reviewed for MITRE ATT&CK context.
 
 One reviewed FIM alert displayed:
 
--   Technique ID: T1565.001
+-   Technique ID: `T1565.001`
 -   Technique: Stored Data Manipulation
 -   Tactic: Impact
 
@@ -210,15 +229,21 @@ One reviewed example was:
   Level         7
   Description   Integrity checksum changed
 
+Alert details can include event information, agent information, rule groups, MITRE ATT&CK mappings, and compliance references where available.
+
 ### 9. Active Response -- Log Review
 
 The following Windows Agent log was reviewed:
 
-  C:\Program Files (x86)\ossec-agent\active-response\active-responses.log
+``` text
+C:\Program Files (x86)\ossec-agent\active-response\active-responses.log
+```
 
 The observed entry referenced:
 
-  active-response/bin/restart-wazuh.exe
+``` text
+active-response/bin/restart-wazuh.exe
+```
 
 The log included execution information such as the command and module. This was used to understand where Wazuh records Active Response activity.
 
@@ -226,8 +251,7 @@ The log included execution information such as the command and module. This was 
 
 ## Screenshots
 
-The repository includes screenshots documenting the lab and dashboard
-observations. Recommended evidence to review includes:
+The repository includes screenshots documenting the lab and dashboard observations. Recommended evidence to review includes:
 
 1.  Wazuh dashboard overview
 2.  Connected agent status
@@ -242,8 +266,7 @@ observations. Recommended evidence to review includes:
 11. Active Response log
 12. Wazuh rule and alert details
 
-Add the actual screenshot filenames below as Markdown image links if you
-want them displayed directly in this README. For example:
+Add the actual screenshot filenames below as Markdown image links if you want them displayed directly in this README. For example:
 
 ``` markdown
 ![Wazuh dashboard overview](screenshots/01-wazuh-overview.png)
@@ -307,9 +330,7 @@ This lab provided practical exposure to endpoint security monitoring with Wazuh.
 
 ## Author
 
-**Shenba Murugan**\
-Computer Science Engineering Graduate \| Cybersecurity Learner
+**Shenba Murugan**
+Computer Science Engineering Graduate | Cybersecurity Learner
 
-**Areas of interest:** Cybersecurity, SOC Operations, Security
-Monitoring, Network Security, Threat Detection, Incident Response, and
-Endpoint Security.
+**Areas of interest:** Cybersecurity, SOC Operations, Security Monitoring, Network Security, Threat Detection, Incident Response, and Endpoint Security.
