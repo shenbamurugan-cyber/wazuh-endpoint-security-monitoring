@@ -40,22 +40,14 @@ Windows 11 Endpoint
 
 ### Components
 
-  -----------------------------------------------------------------------
-  Component                           Purpose
-  ----------------------------------- -----------------------------------
-  Windows 11 endpoint                 System being monitored
+| Component | Purpose |
+|---|---|
+| Windows 11 Endpoint | System being monitored |
+| Wazuh Agent | Collects endpoint telemetry and forwards events |
+| Wazuh Manager | Analyses incoming events using Wazuh rules and generates alerts |
+| Wazuh Indexer | Stores and indexes security data |
+| Wazuh Dashboard | Provides an interface to review alerts and endpoint information |
 
-  Wazuh Agent                         Collects endpoint telemetry and
-                                      forwards events
-
-  Wazuh Manager                       Analyses incoming events using
-                                      Wazuh rules and generates alerts
-
-  Wazuh Indexer                       Stores and indexes security data
-
-  Wazuh Dashboard                     Provides an interface to review
-                                      alerts and endpoint information
-  -----------------------------------------------------------------------
 
 ## Tools and Technologies
 
@@ -124,11 +116,11 @@ Example configuration for collecting the Security channel:
 ### 2. Authentication Monitoring -- Event ID 4625
 
 Windows Security Event IDs relevant to logon activity include:
-
-  Event ID   Meaning
-  ---------- ------------------
-  4624       Successful logon
-  4625       Failed logon
+ 
+| Event ID | Meaning |
+|---|---|
+| 4624 | Successful logon |
+| 4625 | Failed logon |
 
 A failed logon event (Event ID `4625`) was generated and reviewed in the lab. The event details included information such as the target account, logon type, failure reason, and other available event fields.
 
@@ -223,11 +215,11 @@ Wazuh rules analyse incoming events. When an event matches a rule, Wazuh can gen
 
 One reviewed example was:
 
-  Field         Value
-  ------------- ----------------------------
-  Rule ID       550
-  Level         7
-  Description   Integrity checksum changed
+| Field | Value |
+|---|---|
+| Rule ID | 550 |
+| Level | 7 |
+| Description | Integrity checksum changed |
 
 Alert details can include event information, agent information, rule groups, MITRE ATT&CK mappings, and compliance references where available.
 
@@ -330,7 +322,7 @@ This lab provided practical exposure to endpoint security monitoring with Wazuh.
 
 ## Author
 
-**Shenba Murugan**
+**Shenba Murugan**\
 Computer Science Engineering Graduate | Cybersecurity Learner
 
 **Areas of interest:** Cybersecurity, SOC Operations, Security Monitoring, Network Security, Threat Detection, Incident Response, and Endpoint Security.
